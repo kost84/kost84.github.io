@@ -4,14 +4,24 @@
         "Contexte": "Context : Le Project avez pour but de crée une histoire en site web permtant une interaction via des bouton avec un systeme à choix .",
         "Langage": "HTML/CSS",
         "LienGithub": "https://github.com/kost84/Racheter-Lioris-TP-Web.git",
-        "Image" : "../imageetdoc/imageproject/image.png"
+        "Image" : "../imageetdoc/imageproject/image.png",
+        "Categorie": "Projet scolaire"
     },
     {
         "Titre": "Project 2 - ProjetRed_CHAUDRON-VIVIEN",
         "Contexte": "Context : Le Project à pour but de crée un jeux vidéo avec en Golang , l'histoire doit ce passer pendant un rêve fièvreu avec un systéme de choix via le Terminal , ce Project à été crée en groupe de 3 .",
         "Langage": "Golang",
         "LienGithub": "https://github.com/vivien-mp3/ProjetRed_CHAUDRON-VIVIEN.git",
-        "Image" : "../imageetdoc/imageproject/Capture d'écran 2026-11-09 163658.png"
+        "Image" : "../imageetdoc/imageproject/Capture d'écran 2026-11-09 163658.png",
+        "Categorie": "Projet scolaire"
+    },
+    {
+        "Titre": "VOIE WEB - Trafic Ferroviaire en Direct",
+        "Contexte": "Projet personnel de passionné de trains et du réseau ferroviaire français, réalisé avec l'assistance de l'IA. Non affilié à la SNCF : carte interactive des trains en France (TGV, TER, Intercités, Transilien) sur les voies ferrées réelles et panneaux d'affichage des gares basés sur l'Open Data SNCF et OpenRailwayMap.",
+        "Langage": "Golang / HTML5 / CSS3 / JavaScript (Leaflet)",
+        "LienGithub": "https://github.com/kost84/sncfweb",
+        "LienSite": "https://kost84.github.io/sncfweb/",
+        "Image": "../imageetdoc/imageproject/voie-web.png",
+        "Categorie": "Projet personnel"
     }
-    
 ]

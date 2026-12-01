@@ -14,15 +14,30 @@ type Projet struct {
 	Contexte   string `json:"Contexte"`
 	Langage    string `json:"Langage"`
 	LienGithub string `json:"LienGithub"`
+	LienSite   string `json:"LienSite,omitempty"`
 	Image      string `json:"Image"`
+	Categorie  string `json:"Categorie,omitempty"`
 }
 
 type MenuItem struct {
 	Titre       string `json:"Titre"`
 	Description string `json:"Description"`
 	Categorie   string `json:"Categorie"`
+	Section     string `json:"Section,omitempty"`
 	Lien        string `json:"Lien"`
+	LienGithub  string `json:"LienGithub,omitempty"`
 	Image       string `json:"Image"`
+}
+
+type MenuPageData struct {
+	ElementsPrincipaux []MenuItem
+	ProjetsPersonnels  []MenuItem
+	TotalElements      int
+}
+
+type ProjectsPageData struct {
+	ProjetsScolaires  []Projet
+	ProjetsPersonnels []Projet
 }
 
 func main() {
@@ -53,10 +68,12 @@ func main() {
 func renderPage(w http.ResponseWriter, tmpl string, data any) {
 	t, err := template.ParseFiles("page/" + tmpl)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusAlreadyReported)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	t.Execute(w, data)
+	if err := t.Execute(w, data); err != nil {
+		log.Printf("Erreur d'exécution du template %s : %v", tmpl, err)
+	}
 }
 
 func rootHandler(w http.ResponseWriter, r *http.Request) {
@@ -81,7 +98,18 @@ func menuHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	renderPage(w, "menu.html", items)
+	data := MenuPageData{
+		TotalElements: len(items),
+	}
+	for _, item := range items {
+		if item.Section == "Projet personnel" {
+			data.ProjetsPersonnels = append(data.ProjetsPersonnels, item)
+		} else {
+			data.ElementsPrincipaux = append(data.ElementsPrincipaux, item)
+		}
+	}
+
+	renderPage(w, "menu.html", data)
 }
 
 func portfolioHandler(w http.ResponseWriter, r *http.Request) {
@@ -110,5 +138,14 @@ func project(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	renderPage(w, "project.html", mesProjects)
+	var data ProjectsPageData
+	for _, p := range mesProjects {
+		if p.Categorie == "Projet personnel" {
+			data.ProjetsPersonnels = append(data.ProjetsPersonnels, p)
+		} else {
+			data.ProjetsScolaires = append(data.ProjetsScolaires, p)
+		}
+	}
+
+	renderPage(w, "project.html", data)
 }

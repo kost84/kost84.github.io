@@ -348,6 +348,65 @@ body {
     color: #aee0ff;
 }
 
+/* --- Section Projet personnel --- */
+.gallery-header-perso {
+    margin-top: 40px;
+    border-bottom-color: #195890;
+}
+
+.badge-perso {
+    background-color: #0e3c63;
+    color: #72c5ff;
+    border-color: #195890;
+}
+
+.card-item-perso {
+    border-color: #1e3a5f;
+}
+
+.card-item-perso:hover {
+    border-color: #2b6cb0;
+}
+
+.card-item-perso .card-category-tag {
+    background-color: #0e3c63;
+    color: #72c5ff;
+    border-color: #195890;
+}
+
+.btn-github {
+    grid-column: 1 / -1;
+    background-color: #202028;
+    color: #c4c4d0;
+    border: 1px solid #353542;
+}
+
+.btn-github:hover {
+    background-color: #2a2a36;
+    border-color: #525266;
+    color: #ffffff;
+}
+
+.btn-modal-github {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border-radius: 6px;
+    background-color: #202028;
+    color: #d4d4e0;
+    border: 1px solid #383846;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-modal-github:hover {
+    background-color: #2d2d3a;
+    border-color: #56566a;
+    color: #ffffff;
+}
+
 /* --- Modale Plein Écran (Lightbox) --- */
 .modal-backdrop {
     position: fixed;

@@ -53,18 +53,19 @@
         <main class="gallery-content">
             <div class="gallery-header">
                 <h2>Menu & Réalisations</h2>
-                <span class="items-badge">{{len .}} éléments</span>
+                <span class="items-badge">{{len .ElementsPrincipaux}} éléments</span>
             </div>
 
             <!-- Grille de cartes -->
             <section class="cards-grid">
-                {{range .}}
+                {{range .ElementsPrincipaux}}
                 <article class="card-item"
                          data-title="{{.Titre}}"
                          data-image="{{.Image}}"
                          data-description="{{.Description}}"
                          data-categorie="{{.Categorie}}"
-                         data-lien="{{.Lien}}">
+                         data-lien="{{.Lien}}"
+                         data-github="{{.LienGithub}}">
 
                     <!-- Miniature cliquable pour ouvrir le screen -->
                     <div class="card-thumb-wrapper" onclick="openScreenModal(this.closest('.card-item'))">
@@ -96,6 +97,59 @@
                 </article>
                 {{end}}
             </section>
+
+            {{if .ProjetsPersonnels}}
+            <div class="gallery-header gallery-header-perso">
+                <h2>Projet personnel</h2>
+                <span class="items-badge badge-perso">{{len .ProjetsPersonnels}} projet{{if gt (len .ProjetsPersonnels) 1}}s{{end}}</span>
+            </div>
+
+            <section class="cards-grid">
+                {{range .ProjetsPersonnels}}
+                <article class="card-item card-item-perso"
+                         data-title="{{.Titre}}"
+                         data-image="{{.Image}}"
+                         data-description="{{.Description}}"
+                         data-categorie="{{.Categorie}}"
+                         data-lien="{{.Lien}}"
+                         data-github="{{.LienGithub}}">
+
+                    <!-- Miniature cliquable pour ouvrir le screen -->
+                    <div class="card-thumb-wrapper" onclick="openScreenModal(this.closest('.card-item'))">
+                        <img src="{{.Image}}" alt="{{.Titre}}" class="card-thumb-img">
+                        <div class="card-thumb-overlay">
+                            <span>🔍 Agrandir le screen</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenu textuel de la carte -->
+                    <div class="card-info">
+                        <div class="card-title-row">
+                            <h3 class="card-title">{{.Titre}}</h3>
+                            <span class="card-category-tag">{{.Categorie}}</span>
+                        </div>
+                        <p class="card-desc">{{.Description}}</p>
+
+                        <!-- Actions : Voir le screen, Accéder en ligne et Dépôt GitHub -->
+                        <div class="card-buttons">
+                            <button type="button" class="btn-action btn-screen" onclick="openScreenModal(this.closest('.card-item'))">
+                                🖼️ Voir le screen
+                            </button>
+                            <a href="{{.Lien}}" target="_blank" rel="noopener noreferrer" class="btn-action btn-site">
+                                🌐 Accéder ↗
+                            </a>
+                            {{if .LienGithub}}
+                            <a href="{{.LienGithub}}" target="_blank" rel="noopener noreferrer" class="btn-action btn-github">
+                                🐙 Dépôt GitHub ↗
+                            </a>
+                            {{end}}
+                        </div>
+                    </div>
+
+                </article>
+                {{end}}
+            </section>
+            {{end}}
         </main>
 
     </div>
@@ -111,6 +165,9 @@
                     <span id="modal-category" class="modal-badge-tag">Catégorie</span>
                 </div>
                 <div class="modal-buttons">
+                    <a id="modal-github-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-github" style="display: none;">
+                        🐙 GitHub ↗
+                    </a>
                     <a id="modal-site-btn" href="#" class="btn-modal-link">
                         🌐 Accéder ↗
                     </a>
@@ -139,6 +196,7 @@
             const desc = cardElement.getAttribute('data-description');
             const cat = cardElement.getAttribute('data-categorie');
             const lien = cardElement.getAttribute('data-lien');
+            const github = cardElement.getAttribute('data-github');
 
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-img').src = image;
@@ -149,10 +207,21 @@
             siteBtn.href = lien;
 
             // Si c'est un lien externe, ouvrir dans un nouvel onglet
-            if (lien.startsWith('http')) {
+            if (lien && lien.startsWith('http')) {
                 siteBtn.setAttribute('target', '_blank');
+                siteBtn.setAttribute('rel', 'noopener noreferrer');
             } else {
                 siteBtn.removeAttribute('target');
+                siteBtn.removeAttribute('rel');
+            }
+
+            const githubBtn = document.getElementById('modal-github-btn');
+            if (github) {
+                githubBtn.href = github;
+                githubBtn.style.display = 'inline-flex';
+            } else {
+                githubBtn.href = '#';
+                githubBtn.style.display = 'none';
             }
 
             const modal = document.getElementById('screen-modal');

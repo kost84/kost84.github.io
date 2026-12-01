@@ -2,30 +2,56 @@
 <html lang="fr">
     <head>
      <meta charset="UTF-8">
-    <meta name="viewport" >
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <link rel="stylesheet" href="../css/project.css">
      <title>Project</title>
     </head>
     <body>
+     <a href="/" class="bouton-menu-retour">← Menu Principal</a>
      <main class="projets">
          <header class="titreprojets">
          <h1>Project</h1>
          </header>
+
+      <h2 class="section-categorie">Projets scolaires</h2>
       <section class="presentationproject">
-        {{range .}}
+        {{range .ProjetsScolaires}}
      <article class="cartedeproject">
           <section class="text-project">
               <h2>{{.Titre}}</h2>
-            <p>Contexte :{{.Contexte}}</p>
+            <p>Contexte : {{.Contexte}}</p>
              <p>Code Utilisées : {{.Langage}}</p>
-              <p>Depôt Github : <a href="{{.LienGithub}}">Project web</a></p>
+              <p>Dépôt GitHub : <a href="{{.LienGithub}}" target="_blank" rel="noopener noreferrer">{{.Titre}}</a></p>
+              {{if .LienSite}}<p>Site en ligne : <a href="{{.LienSite}}" target="_blank" rel="noopener noreferrer">Ouvrir le site en direct ↗</a></p>{{end}}
              </section>
               <section class="project-image">
-              <img src="{{.Image}}" alt="Aperçu TP Web">
+              <img src="{{.Image}}" alt="Aperçu {{.Titre}}">
             </section>
           </article>
             {{end}}
          </section>
+
+      {{if .ProjetsPersonnels}}
+      <h2 class="section-categorie section-perso">Projet personnel</h2>
+      <section class="presentationproject">
+        {{range .ProjetsPersonnels}}
+     <article class="cartedeproject cartedeproject-perso">
+          <section class="text-project">
+              <span class="badge-personnel">Projet personnel</span>
+              <h2>{{.Titre}}</h2>
+            <p>Contexte : {{.Contexte}}</p>
+             <p>Code Utilisées : {{.Langage}}</p>
+              <p>Dépôt GitHub : <a href="{{.LienGithub}}" target="_blank" rel="noopener noreferrer">{{.Titre}}</a></p>
+              {{if .LienSite}}<p>Site en ligne : <a href="{{.LienSite}}" target="_blank" rel="noopener noreferrer">Ouvrir le site en direct ↗</a></p>{{end}}
+             </section>
+              <section class="project-image">
+              <img src="{{.Image}}" alt="Aperçu {{.Titre}}">
+            </section>
+          </article>
+            {{end}}
+         </section>
+      {{end}}
+
            <a  href="/contact" class="bouton-suivant">Continuer vers contact</a>
       </main>
   </body>

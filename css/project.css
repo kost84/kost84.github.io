@@ -11,6 +11,26 @@ body {
     padding: 60px 20px;
 }
 
+.bouton-menu-retour {
+    position: absolute;
+    top: 24px;
+    left: 32px;
+    padding: 10px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.bouton-menu-retour:hover {
+    border-color: #0ea5e9;
+    color: #0ea5e9;
+    background-color: rgba(14, 165, 233, 0.05);
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+}
+
 .projets{
     max-width: 900px;
     margin: 0 auto;
@@ -19,6 +39,32 @@ body {
     gap: 30px; 
 }
 
+.titreprojets h1 {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.section-categorie {
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2e2e36;
+    margin-top: 10px;
+}
+
+.section-perso {
+    color: #7dd3fc;
+    border-bottom-color: #0ea5e9;
+    margin-top: 20px;
+}
+
+.presentationproject {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 
 .cartedeproject {
     background-color: rgba(255, 255, 255, 0.02); 
@@ -29,6 +75,23 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 40px;
+}
+
+.cartedeproject-perso {
+    border-color: rgba(14, 165, 233, 0.45);
+    background-color: rgba(14, 165, 233, 0.04);
+}
+
+.badge-personnel {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #7dd3fc;
+    background-color: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(14, 165, 233, 0.45);
+    border-radius: 999px;
 }
 
 .text-project  h2 {
@@ -84,5 +147,23 @@ body {
     background-color: rgba(14, 165, 233, 0.1);
     color: #0ea5e9;
     box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+}
+
+@media (max-width: 720px) {
+    .bouton-menu-retour {
+        position: static;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .cartedeproject {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .project-image img {
+        width: 100%;
+    }
 }
 

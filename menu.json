@@ -26,5 +26,14 @@
         "Categorie": "Modding Minecraft",
         "Lien": "https://github.com/kost84",
         "Image": "../imageetdoc/arriereplan/page2.webp"
+    },
+    {
+        "Titre": "VOIE WEB - Trafic SNCF",
+        "Description": "Projet personnel de passionné de trains (assisté par IA, non affilié SNCF) : carte interactive des trains en France et panneaux de gares en direct via Open Data SNCF et OpenRailwayMap.",
+        "Categorie": "Projet personnel",
+        "Section": "Projet personnel",
+        "Lien": "https://kost84.github.io/sncfweb/",
+        "LienGithub": "https://github.com/kost84/sncfweb",
+        "Image": "../imageetdoc/imageproject/voie-web.png"
     }
 ]
